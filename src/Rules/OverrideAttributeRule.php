@@ -20,6 +20,9 @@ use PHPStan\Rules\RuleErrorBuilder;
  * Every method that implements an interface method or overrides a parent method carries
  * `#[\Override]`, so the abstract-base / final-leaf hierarchy fails loudly when a signature
  * drifts. Constructors and private methods, which participate in no contract, are exempt.
+ * An abstract or interface method is held to the same bar when it redeclares an inherited
+ * one, since it restates that contract and would silently become a new one were the
+ * inherited method removed; a fresh declaration redeclares nothing and is never reported.
  *
  * In test code the rule enforces the attribute only for a first-party contract — a method
  * whose declaring interface or parent lives in this codebase, not under `vendor/` and not a
@@ -42,7 +45,7 @@ final class OverrideAttributeRule implements Rule
     {
         $classLike = $node->getOriginalNode();
         $reflection = $node->getClassReflection();
-        // A test double may be an anonymous class with no Tests segment of its own; see ADR-0003.
+        // A test double may be an anonymous class with no Tests segment of its own; see ADR-0017.
         $firstPartyOnly = ClassNames::isTestNamespace(ClassNames::namespace($reflection->getName()))
             || ClassNames::isTestNamespace($scope->getNamespace() ?? '');
 
@@ -60,7 +63,7 @@ final class OverrideAttributeRule implements Rule
     private function methodError(ClassReflection $class, ClassMethod $method, bool $firstPartyOnly): ?IdentifierRuleError
     {
         $name = $method->name->toString();
-        if ($method->isAbstract() || $method->isPrivate() || '__construct' === $method->name->toLowerString()) {
+        if ($method->isPrivate() || '__construct' === $method->name->toLowerString()) {
             return null;
         }
         if (!$this->overridesContract($class, $name, $firstPartyOnly) || Attributes::isPresent($method, 'Override')) {

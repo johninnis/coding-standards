@@ -23,7 +23,7 @@ includes:
 
 This manual `includes:` entry is required unless the project has [`phpstan/extension-installer`](https://github.com/phpstan/extension-installer) installed, in which case the rules are registered automatically and no `includes:` line is needed.
 
-Requires PHP 8.4+ and PHPStan `~2.3.1`. It runs at any PHPStan level; the rules are independent of the level setting.
+Requires PHP 8.4+ and PHPStan `~2.3.4`. It runs at any PHPStan level; the rules are independent of the level setting.
 
 ## What it enforces
 
@@ -46,7 +46,7 @@ Every rule reports with a stable `innis.*` identifier so it can be targeted in `
 | `innis.portPlacement` | An `Application/Port/` interface whose implementation is an `Application/Service/` class the package constructs itself — a mis-filed internal collaborator; its interface belongs in `Application/Service/`. |
 | `innis.domainPurity` | A `Domain/` namespace that reaches for impurity directly: a built-in that reads the clock, uses randomness, performs I/O, reads the environment, writes output, pauses, spawns a process or opens a socket; a zero-argument `DateTime`/`DateTimeImmutable`; or a request/session/global superglobal. Push the effect behind a port. |
 | `innis.tryFromReturnsNullable` / `innis.tryFromDoesNotThrow` / `innis.fromIsTotal` | Named constructors follow PHP's from/tryFrom split. A `tryFrom*` parses untrusted input: it returns `?self` (or a `*Failure`) and never throws, so a missed failure is an analyser error. A `from*` is total, trusted construction: it may throw to assert an invariant and does not return nullable — a nullable `from*` is a `tryFrom*` under the wrong name. |
-| `innis.overrideAttribute` | A method that implements an interface method or overrides a parent method without `#[\Override]`. |
+| `innis.overrideAttribute` | A method that implements an interface method or overrides a parent method without `#[\Override]` — abstract methods and interface methods included when they redeclare an inherited one (ADR-0017). |
 | `innis.promoteConstructorProperties` | A `ValueObject/`, `DTO/` or `Entity/` constructor that declares a field and assigns a same-named parameter to it in the body, instead of promoting the property. Only a plain pass-through assignment is flagged. |
 | `innis.typedConstants` | A class, interface or enum constant declared without a type. |
 | `innis.collectionContract` | A concrete typed collection (a `*Collection`, or a leaf extending `TypedCollection`) that is not `final` or does not implement `IteratorAggregate` + `Countable`. |
