@@ -186,7 +186,7 @@ final class UkEnglishRule implements Rule
         }
         if ($member instanceof ClassMethod) {
             // An overriding method's name comes from the contract, not ours to respell; see ADR-0006.
-            $names = Attributes::isPresent($member, 'Override')
+            $names = Attributes::has($member->attrGroups, 'Override')
                 ? []
                 : [[$member->name->toString(), $member->name->getStartLine()]];
 

@@ -40,6 +40,8 @@ Every rule reports with a stable `innis.*` identifier so it can be targeted in `
 | `innis.collectionFlat` | Sub-grouping under `Collection/` by concept (`Collection/Reference/…`). |
 | `innis.valueObjectImmutable` | A concrete `ValueObject/` class that is not `final` or not a `readonly` class. Property-level `readonly` (the sanctioned memory-zeroing exception) reports with a tip so a human confirms the reason. `abstract` sum-type bases and fenced classes are exempt. |
 | `innis.failureNotThrowable` | A `*Failure` (returned-outcome) type that is throwable — a fault uses the `*Exception` suffix. |
+| `innis.failureInCondition` | A value that may be a `*Failure` read as a condition (`if`, `!`, `&&`, `||`, a ternary, a loop). A failure is truthy and its absence is success, so `if ($verifier->verify(...))` would accept exactly the failures: compare with `null` or `instanceof`. |
+| `innis.sensitiveParameter` | A `string` parameter named as a secret (`$privkeyBytes`, `$password`, `$secret`, `$plaintext`…), or the closure handed to an `expose()`, without `#[SensitiveParameter]`, so an exception's trace would carry it. |
 | `innis.exceptionPlacement` | A throwable / `*Exception` class outside an `Exception/` namespace. |
 | `innis.exceptionShape` | An exception class that is neither `final` (leaf) nor `abstract` (base). |
 | `innis.noDomainRepository` | Any type filed under a `Domain\Repository` namespace. A persistence store is a driven port the host supplies and can swap, so its interface belongs in `Application/Port/` beside the clock and the HTTP client — there is no `Domain/Repository`. |

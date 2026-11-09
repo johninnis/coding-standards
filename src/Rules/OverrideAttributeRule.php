@@ -66,7 +66,7 @@ final class OverrideAttributeRule implements Rule
         if ($method->isPrivate() || '__construct' === $method->name->toLowerString()) {
             return null;
         }
-        if (!$this->overridesContract($class, $name, $firstPartyOnly) || Attributes::isPresent($method, 'Override')) {
+        if (!$this->overridesContract($class, $name, $firstPartyOnly) || Attributes::has($method->attrGroups, 'Override')) {
             return null;
         }
 

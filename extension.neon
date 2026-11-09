@@ -36,6 +36,18 @@ services:
         tags:
             - phpstan.rules.rule
     -
+        class: Innis\CodingStandards\Rules\FailureInConditionRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Innis\CodingStandards\Rules\SensitiveParameterRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Innis\CodingStandards\Rules\ExposedSecretParameterRule
+        tags:
+            - phpstan.rules.rule
+    -
         class: Innis\CodingStandards\Rules\ExceptionShapeRule
         tags:
             - phpstan.rules.rule
