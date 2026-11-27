@@ -14,12 +14,7 @@ use PHPStan\Node\InClassNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A typed collection (`*Collection`, or a class extending `TypedCollection`) must live in
- * a `Collection/` namespace, and `Collection/` stays flat — no sub-grouping by concept.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class CollectionPlacementRule implements Rule
 {
     #[Override]

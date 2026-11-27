@@ -12,11 +12,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 use PHPStan\Node\InClassNode;
 
-/**
- * Collects each `Application/Port` interface.
- *
- * @implements Collector<InClassNode, array{name: string, line: int}>
- */
+/** @implements Collector<InClassNode, array{name: string, line: int}> */
 final class PortInterfaceCollector implements Collector
 {
     #[Override]

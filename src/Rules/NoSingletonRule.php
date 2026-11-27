@@ -11,7 +11,6 @@ use PhpParser\Node;
 use PhpParser\Node\Name;
 use PhpParser\Node\NullableType;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\Property;
 use PhpParser\Node\UnionType;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\InClassNode;
@@ -19,14 +18,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A class must not be its own global access point. The two unambiguous singleton tells are a
- * static property that holds an instance of the class, and a static `getInstance()` accessor.
- * A collaborator is reached through an injected interface, never a static access point. An
- * ADR-fenced departure is exempt. See docs/adr/0007.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class NoSingletonRule implements Rule
 {
     public function __construct(private readonly DeliberateFence $fence)

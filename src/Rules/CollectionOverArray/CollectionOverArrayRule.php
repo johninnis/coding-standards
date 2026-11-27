@@ -11,15 +11,7 @@ use PHPStan\Node\CollectedDataNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Whole-package check: a public signature that passes an array of an element for which a typed
- * collection exists should pass the collection, so the element type is guaranteed by
- * construction rather than re-asserted at every boundary. The rule fires only when a
- * `<Element>Collection` actually exists, so a bare `array` or an array of an uncollected type
- * is never flagged.
- *
- * @implements Rule<CollectedDataNode>
- */
+/** @implements Rule<CollectedDataNode> */
 final class CollectionOverArrayRule implements Rule
 {
     #[Override]

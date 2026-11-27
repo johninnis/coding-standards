@@ -17,14 +17,7 @@ use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ParametersAcceptor;
 use PHPStan\Type\Type;
 
-/**
- * Collects every public method signature (parameter or return) whose type is an array of a
- * known object element — the raw form the rule replaces with a typed collection. The typed
- * collections themselves are skipped: their constructors take an array at the sanctioned
- * array-to-collection edge.
- *
- * @implements Collector<InClassNode, list<array{element: string, line: int, where: string}>>
- */
+/** @implements Collector<InClassNode, list<array{element: string, line: int, where: string}>> */
 final class ArrayUsageCollector implements Collector
 {
     #[Override]

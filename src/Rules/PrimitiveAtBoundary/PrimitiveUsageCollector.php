@@ -17,13 +17,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 use PHPStan\Node\InClassNode;
 
-/**
- * Collects every `string`/`int` parameter and property in a Domain or Application class — the raw
- * primitives that might be threading past a boundary where a value object should be. The rule keeps
- * only those whose name matches an existing value object.
- *
- * @implements Collector<InClassNode, list<array{key: string, name: string, line: int, where: string, enclosing: string}>>
- */
+/** @implements Collector<InClassNode, list<array{key: string, name: string, line: int, where: string, enclosing: string}>> */
 final class PrimitiveUsageCollector implements Collector
 {
     public function __construct(private readonly DeliberateFence $fence)

@@ -92,6 +92,10 @@ services:
         tags:
             - phpstan.rules.rule
     -
+        class: Innis\CodingStandards\Rules\NoProseCommentsRule
+        tags:
+            - phpstan.rules.rule
+    -
         class: Innis\CodingStandards\Rules\NoSingletonRule
         tags:
             - phpstan.rules.rule

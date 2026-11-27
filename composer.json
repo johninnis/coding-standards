@@ -1,6 +1,6 @@
 {
     "name": "innis/coding-standards",
-    "description": "PHPStan rules that enforce the Innis coding conventions: clean-architecture layering, banned traits, interface/collection/exception placement, value-object immutability, and naming smells; plus a check that no tracked path component exceeds 95 characters.",
+    "description": "PHPStan rules that enforce the Innis coding conventions: clean-architecture layering, banned traits, interface/collection/exception placement, value-object immutability, naming smells, and prose comments; plus a check that no tracked path component exceeds 95 characters.",
     "type": "phpstan-extension",
     "license": "MIT",
     "authors": [
@@ -19,7 +19,7 @@
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpunit/phpunit": "^13.1",
-        "rector/rector": "~2.8.3"
+        "rector/rector": "~2.9.2"
     },
     "autoload": {
         "psr-4": {

@@ -25,23 +25,10 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Declared identifiers use UK English. Only the names we declare — types, methods,
- * properties, parameters, constants, enum cases — are checked; string literals are left
- * alone, so a wire-format value that keeps its spec spelling is never touched.
- *
- * @implements Rule<FileNode>
- */
+/** @implements Rule<FileNode> */
 final class UkEnglishRule implements Rule
 {
-    /**
-     * US spelling => UK spelling, matched as a case-insensitive substring of an identifier.
-     * The set is curated to avoid homographs: no `-er`/`-re` stems (which would fire inside
-     * `parameter`, `diameter`), and no stem that is a prefix of its own UK form (which would
-     * fire on the already-correct word). See docs/adr/0006.
-     *
-     * @var array<string, string>
-     */
+    /** @var array<string, string> */
     private const array US_TO_UK = [
         'ization' => 'isation',
         'yzing' => 'ysing',
@@ -131,11 +118,6 @@ final class UkEnglishRule implements Rule
     }
 
     /**
-     * Walked hierarchically rather than by a flat node search, because a fence attaches to the
-     * enclosing node: a parameter's marker sits on its method, a constant's on the `const`
-     * statement, and a class-level marker covers the class and its members. (Parameters of a
-     * closure nested in a body are not checked — declared API identifiers are.).
-     *
      * @param array<Node> $statements
      *
      * @return list<array{0: string, 1: int}>

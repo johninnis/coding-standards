@@ -20,14 +20,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * An equality method on a value object or entity types its parameter as `self`, so a sibling
- * value cannot be compared. Widening the parameter to a shared base, an interface, `object`,
- * `mixed`, or leaving it untyped lets a different type through and the analyser can no longer
- * stop `$publicKey->equals($eventId)`. An ADR-fenced departure is exempt.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class EqualsSelfRule implements Rule
 {
     private const array EQUALITY_METHODS = [

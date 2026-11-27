@@ -11,11 +11,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Traits are banned ecosystem-wide; behaviour is shared through injected collaborators.
- *
- * @implements Rule<Trait_>
- */
+/** @implements Rule<Trait_> */
 final class NoTraitsRule implements Rule
 {
     #[Override]

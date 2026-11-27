@@ -56,8 +56,6 @@ final class PortPlacementRuleTest extends RuleTestCase
 
     public function testStillFlagsAFencedPort(): void
     {
-        // The rule takes no fence (ADR-0015): the sanctioned way to declare a driven port is to move
-        // the `new` out to host wiring, which is the same act that makes it one.
         $this->analyse([
             __DIR__.'/../data/PortFenced/FencedGreeterInterface.php',
             __DIR__.'/../data/PortFenced/FencedGreeter.php',
@@ -72,8 +70,6 @@ final class PortPlacementRuleTest extends RuleTestCase
 
     public function testAcceptsPortConstructedOnlyByHostWiring(): void
     {
-        // The concrete implementation is `new`ed only by a global-namespace host script,
-        // not by the package's own layered code — a driven port, not an internal collaborator.
         $this->analyse([
             __DIR__.'/../data/Port/GreeterInterface.php',
             __DIR__.'/../data/Port/Greeter.php',

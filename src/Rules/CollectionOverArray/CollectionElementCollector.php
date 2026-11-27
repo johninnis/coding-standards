@@ -13,14 +13,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 use PHPStan\Node\InClassNode;
 
-/**
- * Collects the element short name of every typed collection in the package — `EventCollection`
- * wraps `Event`. The name is the source of truth for the element type (the ecosystem names a
- * collection `<Element>Collection`), which is what lets the rule know a collection exists for a
- * given element without resolving the `@extends TypedCollection<…>` generic.
- *
- * @implements Collector<InClassNode, string>
- */
+/** @implements Collector<InClassNode, string> */
 final class CollectionElementCollector implements Collector
 {
     #[Override]

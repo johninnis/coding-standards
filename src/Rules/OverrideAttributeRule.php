@@ -16,22 +16,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Every method that implements an interface method or overrides a parent method carries
- * `#[\Override]`, so the abstract-base / final-leaf hierarchy fails loudly when a signature
- * drifts. Constructors and private methods, which participate in no contract, are exempt.
- * An abstract or interface method is held to the same bar when it redeclares an inherited
- * one, since it restates that contract and would silently become a new one were the
- * inherited method removed; a fresh declaration redeclares nothing and is never reported.
- *
- * In test code the rule enforces the attribute only for a first-party contract — a method
- * whose declaring interface or parent lives in this codebase, not under `vendor/` and not a
- * PHP built-in. That keeps a hand-written test double honest against the first-party interface
- * it implements, while sparing the pervasive framework overrides (`setUp`, `tearDown`) that
- * carry no drift risk.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class OverrideAttributeRule implements Rule
 {
     #[Override]
@@ -90,10 +75,6 @@ final class OverrideAttributeRule implements Rule
         return false;
     }
 
-    /**
-     * First-party: the contract is declared in this codebase, not pulled from a dependency or a
-     * PHP built-in. Keyed on the declaring class's file so it is independent of the root namespace.
-     */
     private function isFirstParty(ClassReflection $declaring): bool
     {
         $file = $declaring->getFileName();

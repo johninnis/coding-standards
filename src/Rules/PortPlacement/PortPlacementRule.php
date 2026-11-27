@@ -11,18 +11,7 @@ use PHPStan\Node\CollectedDataNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Whole-package check: an `Application/Port/` interface whose implementation is an
- * `Application/Service/` class the package constructs itself (`new X(...)`) is a mis-filed
- * internal collaborator — its interface belongs in `Application/Service/`, not `Port/`.
- *
- * The "constructed by the package" guard keeps a host-supplied driven port (one the host
- * wires and can replace, never `new`ed by the package) out of the results. That guard is the
- * only exemption: the rule takes no fence, because moving the `new` out to host wiring is what
- * makes an interface a port, and a port that cannot pass without a fence is mis-filed (ADR-0015).
- *
- * @implements Rule<CollectedDataNode>
- */
+/** @implements Rule<CollectedDataNode> */
 final class PortPlacementRule implements Rule
 {
     #[Override]
@@ -72,11 +61,7 @@ final class PortPlacementRule implements Rule
         return $constructed;
     }
 
-    /**
-     * Interface short name => list of implementing Application/Service class short names.
-     *
-     * @return array<string, list<string>>
-     */
+    /** @return array<string, list<string>> */
     private function implementorsByInterface(CollectedDataNode $node): array
     {
         $map = [];

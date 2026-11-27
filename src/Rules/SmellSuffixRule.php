@@ -14,12 +14,7 @@ use PHPStan\Node\InClassNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Catch-all class-name suffixes are a design smell: name a class for what it does.
- * These are warnings — ignore the identifier if a name is a genuine exception.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class SmellSuffixRule implements Rule
 {
     private const array SMELLS = [

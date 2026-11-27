@@ -10,21 +10,13 @@ use PhpParser\Modifiers;
 use PhpParser\Node;
 use PhpParser\Node\Param;
 use PhpParser\Node\Stmt\Class_;
-use PhpParser\Node\Stmt\Property;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\InClassNode;
 use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A value object keeps a uniform `getX()` read surface: no property hooks (a computed or
- * interface-bound read is a method) and no asymmetric visibility standing in for a getter.
- * An entity's lifecycle state likewise stays behind `getX()`, mutated through named
- * transformations, not a publicly-readable `private(set)` property.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class ValueObjectAccessorsRule implements Rule
 {
     #[Override]

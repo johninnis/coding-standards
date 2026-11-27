@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace Innis\CodingStandards\Support;
 
-/**
- * Clean-architecture layer arithmetic over fully-qualified names.
- *
- * A symbol's layer is the first Domain/Application/Infrastructure/Presentation
- * segment in its namespace; dependencies must point strictly inward.
- */
 final class Layer
 {
     public const string DOMAIN = 'Domain';

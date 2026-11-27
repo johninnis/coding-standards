@@ -25,12 +25,7 @@ use PHPStan\Rules\RuleErrorBuilder;
 use PHPStan\Type\Type;
 use PHPStan\Type\TypeUtils;
 
-/**
- * A returned `*Failure` is truthy and its absence is success, so a value that may be one is never
- * read as a condition: `if ($verifier->verify(...))` would accept exactly the failures. See ADR-0019.
- *
- * @implements Rule<Node>
- */
+/** @implements Rule<Node> */
 final class FailureInConditionRule implements Rule
 {
     #[Override]

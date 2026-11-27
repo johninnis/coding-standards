@@ -11,11 +11,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Every interface name ends in 'Interface'.
- *
- * @implements Rule<Interface_>
- */
+/** @implements Rule<Interface_> */
 final class InterfaceNamingRule implements Rule
 {
     #[Override]

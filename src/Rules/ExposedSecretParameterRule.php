@@ -16,12 +16,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * The closure handed to an `expose()` receives raw secret bytes whatever it names them, so its
- * parameter carries `#[SensitiveParameter]`. See ADR-0018.
- *
- * @implements Rule<MethodCall>
- */
+/** @implements Rule<MethodCall> */
 final class ExposedSecretParameterRule implements Rule
 {
     #[Override]

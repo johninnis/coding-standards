@@ -15,11 +15,7 @@ use PHPStan\Node\FileNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Every file that declares a type must open with declare(strict_types=1).
- *
- * @implements Rule<FileNode>
- */
+/** @implements Rule<FileNode> */
 final class StrictTypesRule implements Rule
 {
     #[Override]

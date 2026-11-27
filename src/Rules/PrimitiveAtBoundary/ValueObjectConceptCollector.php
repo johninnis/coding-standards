@@ -12,13 +12,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 use PHPStan\Node\InClassNode;
 
-/**
- * Collects the short name of every `ValueObject/` class — each is a concept a primitive should be
- * parsed into at the boundary. The rule uses these to know a value object exists for a given name;
- * a primitive with no matching value object is never flagged.
- *
- * @implements Collector<InClassNode, string>
- */
+/** @implements Collector<InClassNode, string> */
 final class ValueObjectConceptCollector implements Collector
 {
     #[Override]

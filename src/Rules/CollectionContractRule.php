@@ -18,14 +18,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A concrete typed collection (a `*Collection`, or a leaf extending `TypedCollection`) is a
- * `final` class that implements `IteratorAggregate` and `Countable`, so its element type is
- * guaranteed by construction and it is iterable and countable at every boundary. The
- * abstract `TypedCollection` base is exempt.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class CollectionContractRule implements Rule
 {
     #[Override]

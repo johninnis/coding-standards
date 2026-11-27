@@ -6,7 +6,6 @@ namespace Innis\CodingStandards\Support;
 
 use PhpParser\Node\AttributeGroup;
 
-/** Pure helpers for reading a node's declared attributes by short name. */
 final class Attributes
 {
     /**

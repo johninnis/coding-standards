@@ -16,12 +16,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A `string` parameter whose name says it holds a secret carries `#[SensitiveParameter]`, or an
- * exception thrown beneath it writes the secret into its trace. See ADR-0018.
- *
- * @implements Rule<FunctionLike>
- */
+/** @implements Rule<FunctionLike> */
 final class SensitiveParameterRule implements Rule
 {
     private const string SECRET_NAME = '/priv(ate)?_?key|sec_?key|secret|password|passphrase|^prk$|^nsec|plaintext/i';

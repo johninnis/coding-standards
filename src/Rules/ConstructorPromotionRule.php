@@ -20,14 +20,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A value object, DTO or entity promotes its constructor properties instead of declaring a
- * field and assigning a same-named parameter to it in the body. Only a plain pass-through
- * assignment (`$this->x = $x`) is flagged — a transforming assignment keeps its body. An
- * ADR-fenced departure is exempt.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class ConstructorPromotionRule implements Rule
 {
     private const array DATA_NAMESPACES = ['\\ValueObject', '\\DTO', '\\Entity'];

@@ -21,17 +21,10 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Domain logic is pure: I/O, time, randomness and process/environment access live behind
- * ports in Infrastructure, never woven through the Domain layer. This flags the built-in
- * calls, zero-argument clock construction, and request superglobals that break that purity
- * inside a `Domain/` namespace. An ADR-fenced departure is exempt.
- *
- * @implements Rule<FileNode>
- */
+/** @implements Rule<FileNode> */
 final class DomainPurityRule implements Rule
 {
-    /** @var array<string, string> lowercased built-in function name => what it does */
+    /** @var array<string, string> */
     private const array IMPURE_FUNCTIONS = [
         'time' => 'reads the clock', 'microtime' => 'reads the clock', 'hrtime' => 'reads the clock',
         'date' => 'reads the clock', 'gmdate' => 'reads the clock', 'mktime' => 'reads the clock',

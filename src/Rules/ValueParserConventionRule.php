@@ -22,16 +22,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Named constructors follow PHP's own from/tryFrom split. A `tryFrom*` parses untrusted input
- * and reports failure as a value: it returns `?self` (or a `*Failure` union) and never throws,
- * so "you didn't handle the failure" is an analyser error the caller cannot miss. A `from*` is
- * total, trusted construction: it may throw to assert an invariant, and it does not return
- * nullable — a nullable `from*` is a `tryFrom*` under the wrong name. An ADR-fenced departure (a
- * `tryFrom*` that translates a thrown library fault at its own boundary) is exempt.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class ValueParserConventionRule implements Rule
 {
     public function __construct(private readonly DeliberateFence $fence)
@@ -91,11 +82,7 @@ final class ValueParserConventionRule implements Rule
         return [];
     }
 
-    /**
-     * A `tryFrom*` parses untrusted input: it must return nullable and must not throw.
-     *
-     * @return list<IdentifierRuleError>
-     */
+    /** @return list<IdentifierRuleError> */
     private function tryFromErrors(ClassMethod $method, string $name): array
     {
         $errors = [];
@@ -117,12 +104,7 @@ final class ValueParserConventionRule implements Rule
         return $errors;
     }
 
-    /**
-     * A `from*` is total, trusted construction: it does not return nullable. A nullable one
-     * reports failure as a value and belongs under the `tryFrom*` name.
-     *
-     * @return list<IdentifierRuleError>
-     */
+    /** @return list<IdentifierRuleError> */
     private function fromErrors(ClassMethod $method, string $name): array
     {
         if (!$this->isNullable($method->returnType)) {

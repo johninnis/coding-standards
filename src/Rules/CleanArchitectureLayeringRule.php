@@ -18,14 +18,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Dependencies must point inward: Domain imports only Domain; Application imports
- * Application/Domain; Infrastructure imports Infrastructure/Application/Domain;
- * Presentation may import any layer. The layer of a file and of each `use` import is
- * the first Domain/Application/Infrastructure/Presentation segment of its namespace.
- *
- * @implements Rule<FileNode>
- */
+/** @implements Rule<FileNode> */
 final class CleanArchitectureLayeringRule implements Rule
 {
     #[Override]
@@ -88,12 +81,7 @@ final class CleanArchitectureLayeringRule implements Rule
             ->build();
     }
 
-    /**
-     * Fully-qualified names imported by a `use` statement, class imports only
-     * (function and const imports are ignored).
-     *
-     * @return list<string>
-     */
+    /** @return list<string> */
     private function normalImports(Node $statement): array
     {
         if ($statement instanceof Use_ && Use_::TYPE_NORMAL === $statement->type) {

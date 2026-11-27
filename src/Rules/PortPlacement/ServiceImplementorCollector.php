@@ -12,12 +12,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Collectors\Collector;
 use PHPStan\Node\InClassNode;
 
-/**
- * Collects each `Application/Service` class together with the short names of the
- * interfaces it directly implements.
- *
- * @implements Collector<InClassNode, array{name: string, interfaces: list<string>, line: int}>
- */
+/** @implements Collector<InClassNode, array{name: string, interfaces: list<string>, line: int}> */
 final class ServiceImplementorCollector implements Collector
 {
     #[Override]

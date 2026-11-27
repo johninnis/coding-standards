@@ -16,13 +16,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A concrete value object is a `final readonly class`. An `abstract` sum-type base and an
- * ADR-fenced class are exempt. Property-level `readonly` (the sanctioned memory-zeroing
- * exception) is downgraded to a warning so a human can confirm the documented reason.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class ValueObjectImmutabilityRule implements Rule
 {
     public function __construct(private readonly DeliberateFence $fence)

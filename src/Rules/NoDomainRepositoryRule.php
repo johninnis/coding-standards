@@ -13,14 +13,7 @@ use PHPStan\Node\InClassNode;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * There is no `Domain/Repository`. A persistence store is a driven port the host supplies and
- * can swap, so its interface belongs in `Application/Port/` beside the clock, the HTTP client, and
- * the other ports — never in the Domain. Any type filed under a `Domain\Repository` namespace is
- * mis-placed, whether interface, class, or enum. An ADR-fenced departure is exempt.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class NoDomainRepositoryRule implements Rule
 {
     public function __construct(private readonly DeliberateFence $fence)

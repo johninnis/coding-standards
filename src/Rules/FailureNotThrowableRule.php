@@ -14,12 +14,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use Throwable;
 
-/**
- * A `*Failure` is a returned outcome value; it must not be throwable. A thrown fault
- * uses the `*Exception` suffix instead.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class FailureNotThrowableRule implements Rule
 {
     #[Override]

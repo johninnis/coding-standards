@@ -14,12 +14,7 @@ use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use Throwable;
 
-/**
- * A fault (throwable, or `*Exception`) lives in an `Exception/` namespace and is either
- * `final` (a leaf) or `abstract` (a base) — never an extensible concrete class.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class ExceptionShapeRule implements Rule
 {
     #[Override]

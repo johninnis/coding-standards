@@ -17,19 +17,7 @@ use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * More than three parameters on a function, method or constructor is a design signal: the
- * unit usually has too many responsibilities. The fix is decomposition — split the unit —
- * not bundling unrelated arguments into a parameter object.
- *
- * The one exemption is constructing a value: a value's constructor and its static named
- * constructors take the value's own fields. A value is a `final readonly` class under a
- * `ValueObject`, `Entity`, `DTO` or `ViewModel` namespace; a named constructor is a static method
- * returning `self` or `static`, nullable or not. Nothing else is exempt — not a service whose
- * constructor only promotes its collaborators, and not a `// Deliberate:` fence.
- *
- * @implements Rule<FunctionLike>
- */
+/** @implements Rule<FunctionLike> */
 final class ParameterCountRule implements Rule
 {
     private const int MAX_PARAMETERS = 3;

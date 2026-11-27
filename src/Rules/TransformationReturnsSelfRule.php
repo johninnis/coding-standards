@@ -18,13 +18,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * A transformation on an immutable value, entity, or typed collection returns a new instance,
- * never `void` (or `bool`/`never`). A `void` return is the tell of in-place mutation, or of a
- * caller that will call `$vo->withX()` and lose the result. An ADR-fenced departure is exempt.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class TransformationReturnsSelfRule implements Rule
 {
     private const array TRANSFORMATION_PREFIXES = [

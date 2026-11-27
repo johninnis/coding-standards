@@ -13,12 +13,7 @@ use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Class, interface and enum constants declare a type (PHP 8.3). A typed constant lets the
- * analyser carry the value's type instead of inferring it.
- *
- * @implements Rule<InClassNode>
- */
+/** @implements Rule<InClassNode> */
 final class TypedConstantsRule implements Rule
 {
     #[Override]
